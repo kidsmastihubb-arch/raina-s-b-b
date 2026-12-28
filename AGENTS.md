@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Use supplied PNG photos from `src/assets/` through direct imports only; never add JSON image maps or converted image formats, because this is a firm owner requirement.
+- Keep the public site on the `/` route only; navigation uses in-page sections because the owner asked for a single-page website.
