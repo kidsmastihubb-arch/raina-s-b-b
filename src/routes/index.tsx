@@ -89,6 +89,27 @@ function HomePage() {
   }, []);
 
   useEffect(() => {
+    if (reducedMotion) return;
+    const sceneryImage = document.querySelector<HTMLElement>(".scenery__photo img");
+    if (!sceneryImage) return;
+    const updateParallax = () => {
+      const section = sceneryImage.closest(".scenery");
+      if (!section) return;
+      const bounds = section.getBoundingClientRect();
+      if (bounds.bottom < 0 || bounds.top > window.innerHeight) return;
+      const progress = (bounds.top + bounds.height / 2 - window.innerHeight / 2) / window.innerHeight;
+      sceneryImage.style.setProperty("--parallax", `${(progress * 46).toFixed(1)}px`);
+    };
+    updateParallax();
+    window.addEventListener("scroll", updateParallax, { passive: true });
+    window.addEventListener("resize", updateParallax, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateParallax);
+      window.removeEventListener("resize", updateParallax);
+    };
+  }, [reducedMotion]);
+
+  useEffect(() => {
     if (carouselPaused || reducedMotion) return;
     const timer = window.setInterval(() => {
       setHeroSlide((current) => (current === 2 ? 0 : current + 1));
@@ -174,7 +195,9 @@ function HomePage() {
 
   return (
     <div className="site-shell">
-      <header className={`site-header${isScrolled ? " site-header--scrolled" : ""}`}>
+      <header
+        className={`site-header${isScrolled ? " site-header--scrolled" : ""}${menuOpen ? " menu-open" : ""}`}
+      >
         <a className="wordmark" href="#home" onClick={() => setMenuOpen(false)}>
           <span className="wordmark__name">Raina&apos;s <b>B &amp; B</b></span>
           <span className="wordmark__hindi" lang="hi">रैना&apos;स ब &amp; ब</span>
